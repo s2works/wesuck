@@ -7,7 +7,7 @@ Started from the Cédric LeBlanc REALTOR® site's structure, then reworked into 
 
 - **Single-page, no build step** — plain HTML/CSS/JS, deploys anywhere (Vercel, Netlify, any static host).
 - **Colours** — client palette by default: charcoal `#333333` background, gold `#a4873e` accent, lavender white `#e5e6f9` text, black footer, navy `#1b2a4a` + lavender white tags. Two alternative themes can be previewed by URL: `?theme=navy` (navy background) and `?theme=lime` (the original near-black + lime look, also saved on the `backup/lime-theme` branch). All palettes are token blocks at the top of `styles.css`.
-- **Flow** — Hero + quick quote form → Trust bar → Ticker → Services → Recent work → How it works → Reviews → About → Service area → FAQ → Quote form → Footer, plus a sticky Call / Quote bar on phones.
+- **Flow** — Hero + quick quote form → Trust bar → Ticker → Services (Comfort / Step / Drive zones + Combo Clean banner) → Recent work → How it works → Reviews → About → Service area → FAQ → Quote form → Footer, plus a sticky Call / Quote bar on phones.
 - **Motion** — scroll reveals, animated stat counters, hero parallax & zoom, sticky nav, scroll-progress bar, auto-scrolling reviews.
 - **Responsive & accessible** — slide-in mobile menu, focus states, `prefers-reduced-motion` support.
 

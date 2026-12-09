@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- TODO: replace every "[...]" placeholder with the client's real details -->
   <title>We Suck · Couch &amp; Rug Cleaning | Moncton, Saint John &amp; Fredericton</title>
-  <meta name="description" content="Professional couch, sectional and rug cleaning in Moncton, Saint John &amp; Fredericton. Deep extraction, stain and odour removal, pet-safe products — we come to you. Get a free quote." />
+  <meta name="description" content="Professional-grade extraction for couches, sectionals, mattresses, carpets, rugs and car interiors in Moncton, Saint John &amp; Fredericton. Fully portable — we come to you. Get a free quote." />
   <meta name="theme-color" content="#333333" />
   <!-- Theme preview: add ?theme=navy or ?theme=lime to the URL to see the alternative colour themes -->
   <script>
@@ -38,7 +38,7 @@
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
     "name": "We Suck",
-    "description": "Couch, sectional and rug cleaning",
+    "description": "Couch, mattress, carpet, rug and car interior cleaning",
     "url": "https://www.example.com/",
     "telephone": "+1-506-588-5225",
     "email": "wesuckupholstery@gmail.com",
@@ -60,7 +60,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261209-1" />
+  <link rel="stylesheet" href="styles.css?v=20261209-2" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23333333'/%3E%3Ctext x='50' y='66' font-family='Arial,sans-serif' font-weight='900' font-size='44' fill='%23a4873e' text-anchor='middle'%3EWS%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
@@ -104,8 +104,8 @@
         </a>
         <h1 class="hero__title">Your couch,<br /><em>like new again.</em></h1>
         <p class="hero__lead">
-          Professional deep cleaning for couches, sectionals and rugs — right in your
-          living room. Stains, odours and pet hair, gone.
+          Professional-grade extraction for couches, mattresses, carpets and car
+          interiors — right at your door. Stains, odours and pet hair, gone.
         </p>
         <div class="hero__actions">
           <a href="#contact" class="btn btn--accent">Get my free quote</a>
@@ -136,13 +136,15 @@
         <div class="field">
           <label for="qq-item">What needs cleaning?</label>
           <select id="qq-item" name="interest">
-            <option value="Couch">Couch / sofa</option>
-            <option value="Sectional">Sectional</option>
-            <option value="Loveseat or chair">Loveseat or chair</option>
-            <option value="Rug">Area rug</option>
-            <option value="Mattress">Mattress</option>
-            <option value="Other">Something else</option>
-          </select>
+              <option value="Couch">Couch / sofa</option>
+              <option value="Sectional">Sectional</option>
+              <option value="Armchair or ottoman">Armchair or ottoman</option>
+              <option value="Mattress">Mattress</option>
+              <option value="Carpet or rug">Carpet, rug or stairs</option>
+              <option value="Vehicle interior">Vehicle interior</option>
+              <option value="Combo">Combo — a few things</option>
+              <option value="Other">Something else</option>
+            </select>
         </div>
         <button type="submit" class="btn btn--accent btn--block">Get my free quote</button>
         <p class="form-status" role="status" aria-live="polite"></p>
@@ -177,8 +179,8 @@
   <div class="ticker-wrap" aria-hidden="true">
   <div class="ticker">
     <div class="ticker__track">
-      <span>Couches</span><span>Sectionals</span><span>Area rugs</span><span>Loveseats</span><span>Mattresses</span><span>Pet odours</span><span>Coffee stains</span><span>Dining chairs</span><span>Ottomans</span>
-      <span>Couches</span><span>Sectionals</span><span>Area rugs</span><span>Loveseats</span><span>Mattresses</span><span>Pet odours</span><span>Coffee stains</span><span>Dining chairs</span><span>Ottomans</span>
+      <span>Sectionals</span><span>Couches</span><span>Mattresses</span><span>Area rugs</span><span>Carpets</span><span>Stairs</span><span>Car interiors</span><span>Armchairs</span><span>Salt stains</span><span>Pet odours</span>
+      <span>Sectionals</span><span>Couches</span><span>Mattresses</span><span>Area rugs</span><span>Carpets</span><span>Stairs</span><span>Car interiors</span><span>Armchairs</span><span>Salt stains</span><span>Pet odours</span>
     </div>
   </div>
   </div>
@@ -186,51 +188,61 @@
   <!-- ===== Services ===== -->
   <section class="services section" id="services">
     <div class="section__head reveal">
-      <p class="eyebrow">Services</p>
-      <h2 class="section__title">What we <em>clean</em></h2>
-      <p class="section__lead">Fabric, microfibre and leather — if you sit on it or walk on it, we can probably make it look new.</p>
+      <p class="eyebrow">Services we offer</p>
+      <h2 class="section__title">If it holds onto dirt, <em>we're coming for it.</em></h2>
+      <p class="section__lead">We don't just surface clean. We use professional-grade extraction to pull out the dirt, allergens and New Brunswick grime that your home vacuum leaves behind — from your favourite sectional to your kitchen tile.</p>
     </div>
     <div class="services__grid">
-      <a class="service reveal" href="#contact" data-interest="Couch">
-        <div class="service__media"><img src="images/stock-sofa-grey.jpg" alt="Grey tufted sofa in a bright living room" loading="lazy" /></div>
-        <div class="service__body">
-          <h3>Couches &amp; Sofas</h3>
-          <p>Hot-water extraction that lifts years of dirt, body oils and allergens out of the fabric.</p>
-          <div class="service__foot">
-            <span class="service__link">Get a quote <span aria-hidden="true">→</span></span>
-          </div>
+      <article class="zone reveal">
+        <div class="zone__media"><img src="images/stock-sofa-grey.jpg" alt="Grey tufted sofa in a bright living room" loading="lazy" /></div>
+        <div class="zone__body">
+          <p class="zone__tag">The Comfort Zone</p>
+          <h3>Upholstery &amp; Living Spaces</h3>
+          <p class="zone__intro">Your furniture is an investment. We help you protect it by removing deep-seated oils, pet dander and spills.</p>
+          <ul class="zone__list">
+            <li><strong>Sectionals &amp; Couches</strong> The centrepiece of your living room deserves a reset.</li>
+            <li><strong>Armchairs &amp; Ottomans</strong> Precision cleaning for your accent pieces.</li>
+            <li><strong>Mattresses</strong> Essential sanitization for a healthier night's sleep.</li>
+          </ul>
+          <a class="zone__link" href="#contact" data-interest="Sectional">Get a quote <span aria-hidden="true">→</span></a>
         </div>
-      </a>
-      <a class="service reveal" href="#contact" data-interest="Sectional">
-        <div class="service__media"><img src="images/stock-sectional-dark.jpg" alt="Dark fabric sectional in a modern living room" loading="lazy" /></div>
-        <div class="service__body">
-          <h3>Sectionals</h3>
-          <p>Every seat, cushion and corner of large sectionals and recliners — no corner missed.</p>
-          <div class="service__foot">
-            <span class="service__link">Get a quote <span aria-hidden="true">→</span></span>
-          </div>
+      </article>
+      <article class="zone reveal">
+        <div class="zone__media"><img src="images/stock-vacuum-rug.jpg" alt="Vacuum cleaning an area rug" loading="lazy" /></div>
+        <div class="zone__body">
+          <p class="zone__tag">The Step Zone</p>
+          <h3>Carpets &amp; Rugs</h3>
+          <p class="zone__intro">Soft flooring acts like a giant air filter for your home. When it gets full, it's time for us to step in.</p>
+          <ul class="zone__list">
+            <li><strong>Area Rugs</strong> Specialized care for your decorative rugs.</li>
+            <li><strong>Wall-to-Wall Carpeting</strong> Deep-steam extraction for every room in the house.</li>
+            <li><strong>Staircase Runners</strong> Restoring the highest-traffic areas in your home.</li>
+          </ul>
+          <a class="zone__link" href="#contact" data-interest="Carpet or rug">Get a quote <span aria-hidden="true">→</span></a>
         </div>
-      </a>
-      <a class="service reveal" href="#contact" data-interest="Other">
-        <div class="service__media"><img src="images/stock-spray-glove.jpg" alt="Gloved hand holding a cleaning spray bottle" loading="lazy" /></div>
-        <div class="service__body">
-          <h3>Stain &amp; Odour</h3>
-          <p>Targeted treatment for spills, pet accidents, smoke and everyday smells — not just masked.</p>
-          <div class="service__foot">
-            <span class="service__link">Get a quote <span aria-hidden="true">→</span></span>
-          </div>
+      </article>
+      <article class="zone reveal">
+        <div class="zone__media"><img src="images/stock-car-winter.jpg" alt="Car parked on a snowy forest road in winter" loading="lazy" /></div>
+        <div class="zone__body">
+          <p class="zone__tag">The Drive Zone</p>
+          <h3>Automotive Interiors</h3>
+          <p class="zone__intro">Don't let the NB winter ruin your ride. We bring the same high-power suction to your vehicle.</p>
+          <ul class="zone__list">
+            <li><strong>Full Seat &amp; Floor Extraction</strong> Removing salt stains, coffee spills and odours.</li>
+            <li><strong>Total Upholstery Care</strong> From the trunk to the floor mats.</li>
+          </ul>
+          <a class="zone__link" href="#contact" data-interest="Vehicle interior">Get a quote <span aria-hidden="true">→</span></a>
         </div>
-      </a>
-      <a class="service reveal" href="#contact" data-interest="Rug">
-        <div class="service__media"><img src="images/stock-vacuum-rug.jpg" alt="Vacuum cleaning confetti out of a rug" loading="lazy" /></div>
-        <div class="service__body">
-          <h3>Rugs &amp; More</h3>
-          <p>Area rugs, mattresses, dining chairs and ottomans — ask about anything with fabric.</p>
-          <div class="service__foot">
-            <span class="service__link">Get a quote <span aria-hidden="true">→</span></span>
-          </div>
-        </div>
-      </a>
+      </article>
+    </div>
+
+    <div class="combo reveal">
+      <div class="combo__text">
+        <p class="combo__tag">Best bang for your buck · Save more</p>
+        <h3 class="combo__title">The Combo Clean</h3>
+        <p>Book a Living Space service (like a sectional) alongside a Surface Restoration (like your kitchen floor) and we apply a generous bundled discount. It's more efficient for us, and cheaper for you — the ultimate win-win.</p>
+      </div>
+      <a href="#contact" class="btn btn--accent" data-interest="Combo">Ask about a combo</a>
     </div>
   </section>
 
@@ -443,7 +455,7 @@
     <div class="area__inner reveal">
       <p class="eyebrow">Service area</p>
       <h2 class="section__title">Serving <em>Moncton, Saint John &amp; Fredericton</em></h2>
-      <p class="area__lead">We bring the equipment to you. Not sure if you're in range? Just ask.</p>
+      <p class="area__lead">We're on the move and completely portable. While we call Moncton home, we're frequently on the road to make sure our service reaches Fredericton and Saint John. Not sure if you're in range? Just ask.</p>
       <p class="area__towns">Moncton · Saint John · Fredericton &amp; surrounding areas</p>
     </div>
   </section>
@@ -479,6 +491,10 @@
           <p>Yes — we check the care tag and fabric type first and use the right method for each material.</p>
         </details>
         <details>
+          <summary>Do you offer a discount for more than one item?</summary>
+          <p>Yes — that's our Combo Clean. Book a living space service (like a sectional) together with another service and we apply a bundled discount. Just mention everything you'd like done when you ask for your quote.</p>
+        </details>
+        <details>
           <summary>How do I pay?</summary>
           <p>[Placeholder — e.g. e-Transfer, credit card or cash, paid when the job is done.]</p>
         </details>
@@ -492,7 +508,7 @@
       <div class="contact__intro reveal">
         <p class="eyebrow">Free quote</p>
         <h2 class="section__title">Let's freshen <em>things up.</em></h2>
-        <p class="contact__lead">Tell us what you'd like cleaned and we'll get back to you with a free quote and the next available time — usually within [X] hours.</p>
+        <p class="contact__lead">Ready for a quote? Shoot us a message with a photo of the area and your location. We make the process fast, transparent and easy — fill out the form for a quick response, or text your photo straight to <a href="tel:+15065885225">(506) 588-5225</a>.</p>
 
         <ul class="contact__details">
           <li>
@@ -531,9 +547,15 @@
             <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="(000) 000-0000" />
           </div>
         </div>
-        <div class="field">
-          <label for="email">Email <span class="field__opt">(optional)</span></label>
-          <input type="email" id="email" name="email" autocomplete="email" placeholder="you@email.com" />
+        <div class="field-row">
+          <div class="field">
+            <label for="email">Email <span class="field__opt">(optional)</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="you@email.com" />
+          </div>
+          <div class="field">
+            <label for="town">Your town</label>
+            <input type="text" id="town" name="town" autocomplete="address-level2" placeholder="Moncton, Dieppe, Saint John…" />
+          </div>
         </div>
         <div class="field-row">
           <div class="field">
@@ -541,9 +563,11 @@
             <select id="interest" name="interest" class="js-interest">
               <option value="Couch">Couch / sofa</option>
               <option value="Sectional">Sectional</option>
-              <option value="Loveseat or chair">Loveseat or chair</option>
-              <option value="Rug">Area rug</option>
+              <option value="Armchair or ottoman">Armchair or ottoman</option>
               <option value="Mattress">Mattress</option>
+              <option value="Carpet or rug">Carpet, rug or stairs</option>
+              <option value="Vehicle interior">Vehicle interior</option>
+              <option value="Combo">Combo — a few things</option>
               <option value="Other">Something else</option>
             </select>
           </div>
@@ -560,11 +584,11 @@
         </div>
         <div class="field">
           <label for="message">Anything we should know?</label>
-          <textarea id="message" name="message" rows="3" placeholder="Fabric type, stains, pets, preferred dates…"></textarea>
+          <textarea id="message" name="message" rows="3" placeholder="What needs cleaning, stains, pets, preferred dates…"></textarea>
         </div>
         <button type="submit" class="btn btn--accent btn--block">Request my free quote</button>
         <p class="form-status" role="status" aria-live="polite"></p>
-        <p class="contact__formnote">No obligation · No spam · We reply within [X] hours</p>
+        <p class="contact__formnote">No obligation · No spam · Quick response</p>
       </form>
     </div>
   </section>
@@ -574,7 +598,7 @@
     <div class="footer__inner">
       <div class="footer__brand">
         <img src="images/logo-white.png" alt="We Suck — Couch &amp; Rug Cleaning" loading="lazy" />
-        <p>Professional couch, sectional and rug cleaning across Moncton, Saint John &amp; Fredericton.</p>
+        <p>Couch, mattress, carpet, rug and car interior cleaning across Moncton, Saint John &amp; Fredericton.</p>
       </div>
       <nav class="footer__links" aria-label="Footer">
         <a href="#services">Services</a>
