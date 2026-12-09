@@ -53,7 +53,13 @@ python3 -m http.server 8000
   Upload them, then: swap both images in the `.ba` slider in `index.html` (Recent work section),
   remove the `is-placeholder` class from the "before" image, and consider one slider per job
   and/or a slider as the hero image.
-- Google rating + review count, real reviews, owner photo, towns, phone/email.
+- **Ask Caleb: does he clean tile / hard floors?** His copy mentions "kitchen tile" (Services intro)
+  and "Surface Restoration (like your kitchen floor)" (Combo Clean banner), but no service lists it.
+  If yes → add a 4th service card. If no → reword those two lines.
+- **Review count claim** — his old copy says "250+" / "1000+" five-star reviews, Google shows 20.
+  Only add a bigger number if it's real and the sources are named (e.g. Google + Facebook).
+- Still placeholder: hours, social links, owner photo, FAQ drying time + payment answers,
+  car-interior photo (currently stock), Google profile link (share.google link — confirm it opens the profile).
 - Form endpoint for both quote forms (`YOUR_FORM_ENDPOINT`).
 - Vercel: link the GitHub repo (Settings → Git, production branch `main`) and turn off
   Deployment Protection before sharing with the client. GitHub: set default branch to `main`.
