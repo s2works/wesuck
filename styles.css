@@ -771,7 +771,48 @@ body.menu-open::before {
 }
 .area__inner { max-width: 760px; margin-inline: auto; text-align: center; }
 .area__lead { color: rgba(255,255,255,0.8); font-size: 1.1rem; margin: 0 auto 1.8rem; }
-.area__towns { margin: 0; font-weight: 600; color: #fff; font-size: 1.02rem; }
+.area__cities {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9rem;
+  max-width: 680px;
+}
+.area__cities li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 1.15rem 0.8rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-2);
+  background: rgba(var(--bg-rgb), 0.55);
+  backdrop-filter: blur(4px);
+}
+.area__cities strong { font-family: var(--font-head); font-size: 1.2rem; color: var(--heading); }
+.area__cities span { font-size: 0.85rem; color: var(--muted); }
+.area__cities em {
+  position: absolute;
+  top: -0.65rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: var(--tag-bg);
+  color: var(--tag-text);
+  font-style: normal;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .area__cities { grid-template-columns: 1fr; max-width: 320px; gap: 1.1rem; }
+}
 
 /* ---------- FAQ ---------- */
 .faq__grid {
