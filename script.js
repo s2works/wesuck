@@ -113,10 +113,91 @@
     select.disabled = !show;
   }
 
+  /* ---------- Photo uploads ----------
+     Photos are shrunk in the browser (max 1600px, JPEG) so a 5 MB phone picture
+     goes out as ~300 KB — the whole request has to stay under Vercel's 4.5 MB limit. */
+  var MAX_PHOTOS = 5;
+  var MAX_EDGE = 1600;
+
+  function shrinkPhoto(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        var scale = Math.min(1, MAX_EDGE / Math.max(img.naturalWidth, img.naturalHeight));
+        var w = Math.round(img.naturalWidth * scale);
+        var h = Math.round(img.naturalHeight * scale);
+        var canvas = document.createElement("canvas");
+        canvas.width = w; canvas.height = h;
+        var ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h); // flatten transparent PNGs
+        ctx.drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        var dataUrl = canvas.toDataURL("image/jpeg", 0.8);
+        var base = (file.name || "photo").replace(/\.[^.]+$/, "").replace(/[^\w-]+/g, "-").slice(0, 40) || "photo";
+        resolve({ name: base + ".jpg", type: "image/jpeg", data: dataUrl.split(",")[1], preview: dataUrl });
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("unreadable")); };
+      img.src = url;
+    });
+  }
+
+  function setupPhotos(form) {
+    var input = form.querySelector(".js-photos");
+    if (!input) return null;
+    var list = form.querySelector(".js-photo-list");
+    var note = form.querySelector(".js-photo-note");
+    var photos = [];
+
+    function showNote(msg) { note.textContent = msg || ""; note.hidden = !msg; }
+
+    function render() {
+      list.innerHTML = "";
+      photos.forEach(function (p, idx) {
+        var li = document.createElement("li");
+        var img = document.createElement("img");
+        img.src = p.preview; img.alt = "Photo " + (idx + 1);
+        var btn = document.createElement("button");
+        btn.type = "button"; btn.className = "upload__remove";
+        btn.setAttribute("aria-label", "Remove photo " + (idx + 1));
+        btn.textContent = "×";
+        btn.addEventListener("click", function () { photos.splice(idx, 1); showNote(""); render(); });
+        li.appendChild(img); li.appendChild(btn); list.appendChild(li);
+      });
+    }
+
+    input.addEventListener("change", function () {
+      var files = Array.prototype.slice.call(input.files || []).filter(function (f) {
+        return /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name);
+      });
+      input.value = ""; // allow picking the same file again later
+      var room = Math.max(MAX_PHOTOS - photos.length, 0);
+      var limitMsg = files.length > room
+        ? "Up to " + MAX_PHOTOS + " photos — " + (room ? "we kept the first " + room + "." : "remove one to add another.")
+        : "";
+      files = files.slice(0, room);
+      if (!files.length) { showNote(limitMsg); return; }
+      showNote("Adding photos…");
+      Promise.all(files.map(function (f) { return shrinkPhoto(f).catch(function () { return null; }); }))
+        .then(function (results) {
+          var bad = results.filter(function (r) { return !r; }).length;
+          results.forEach(function (r) { if (r) photos.push(r); });
+          render();
+          showNote(bad ? bad + " photo(s) couldn't be read — try a JPG or PNG, or text them to us." : limitMsg);
+        });
+    });
+
+    return {
+      get: function () { return photos.map(function (p) { return { name: p.name, type: p.type, data: p.data }; }); },
+      clear: function () { photos = []; render(); showNote(""); }
+    };
+  }
+
   document.querySelectorAll(".js-quote-form").forEach(function (form) {
     var statusEl = form.querySelector(".form-status");
     var submitBtn = form.querySelector('button[type="submit"]');
     var interest = form.querySelector(".js-interest");
+    var photoField = setupPhotos(form);
 
     if (interest) {
       interest.addEventListener("change", function () { updateSeats(form); });
@@ -132,28 +213,28 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
 
-      // Endpoint not configured yet — don't pretend the message was sent.
-      if (form.getAttribute("action").indexOf("YOUR_") === 0) {
-        setStatus("The form isn't connected yet — please call or text us for now.", "error");
-        return;
-      }
+      var payload = {};
+      new FormData(form).forEach(function (value, key) {
+        if (typeof value === "string") payload[key] = value;
+      });
+      payload.photos = photoField ? photoField.get() : [];
 
       var btnText = submitBtn ? submitBtn.textContent : "";
       if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Sending…"; }
       setStatus("", "");
 
-      // Fire-and-forget submit (works with Apps Script web apps, which don't
-      // return browser-readable CORS responses).
-      fetch(form.action, {
+      fetch(form.getAttribute("action"), {
         method: "POST",
-        mode: "no-cors",
-        body: new FormData(form)
-      }).then(function () {
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
         form.reset();
         updateSeats(form);
+        if (photoField) photoField.clear();
         setStatus("Thanks — your request is on its way. We'll be in touch shortly.", "success");
       }).catch(function () {
-        setStatus("Network error. Please try again, or call/text us.", "error");
+        setStatus("Sorry, that didn't go through. Please call or text us at (506) 588-5225.", "error");
       }).finally(function () {
         if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = btnText; }
       });
