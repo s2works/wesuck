@@ -693,7 +693,6 @@ body.menu-open::before {
   padding: 0.5rem 0 1rem;
   animation: reviews-scroll var(--reviews-duration, 45s) linear infinite;
 }
-.reviews__carousel:hover .reviews__track { animation-play-state: paused; }
 @keyframes reviews-scroll { to { transform: translateX(-50%); } }
 
 .review {
