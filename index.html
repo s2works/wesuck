@@ -54,14 +54,14 @@
       { "@type": "City", "name": "Saint John" },
       { "@type": "City", "name": "Fredericton" }
     ],
-    "sameAs": []
+    "sameAs": ["https://www.facebook.com/WeSuckCleaning"]
   }
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261209-7" />
+  <link rel="stylesheet" href="styles.css?v=20261210-1" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23333333'/%3E%3Ctext x='50' y='66' font-family='Arial,sans-serif' font-weight='900' font-size='44' fill='%23a4873e' text-anchor='middle'%3EWS%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
@@ -582,7 +582,7 @@
 
         <div class="contact__social">
           <a href="#" target="_blank" rel="noopener">Instagram</a>
-          <a href="#" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.facebook.com/WeSuckCleaning" target="_blank" rel="noopener">Facebook</a>
           <a href="#" target="_blank" rel="noopener">TikTok</a>
         </div>
       </div>
@@ -675,17 +675,30 @@
       <div class="footer__contact">
         <a href="tel:+15065885225">(506) 588-5225</a>
         <a href="mailto:wesuckupholstery@gmail.com">wesuckupholstery@gmail.com</a>
+        <a href="https://www.facebook.com/WeSuckCleaning" target="_blank" rel="noopener">Facebook · @WeSuckCleaning</a>
       </div>
       <p class="footer__legal">© <span id="year"></span> We Suck Couch &amp; Rug Cleaning. All rights reserved.</p>
     </div>
   </footer>
 
   <!-- ===== Mobile sticky call-to-action ===== -->
+  <!-- Messenger button: opens a Facebook Messenger chat with the business page (m.me link). -->
+  <div class="msgr" id="msgr">
+    <div class="msgr__bubble" id="msgrBubble" hidden>
+      <button type="button" class="msgr__close" id="msgrClose" aria-label="Close message">×</button>
+      <p><strong>Questions? 👋</strong> Message Caleb on Facebook — it's the quickest way to reach him.</p>
+      <a href="https://m.me/WeSuckCleaning" target="_blank" rel="noopener" class="msgr__start">Start a chat</a>
+    </div>
+    <a href="https://m.me/WeSuckCleaning" target="_blank" rel="noopener" class="msgr__btn" aria-label="Message us on Facebook Messenger">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.14.26.35.27.57l.05 1.78a.8.8 0 0 0 1.12.71l1.98-.87a.8.8 0 0 1 .53-.04c.91.25 1.88.38 2.91.38 5.64 0 10-4.13 10-9.7S17.64 2 12 2z"/><path fill="#0866ff" d="M6 15.02l2.94-4.66a1.5 1.5 0 0 1 2.17-.4l2.34 1.75a.6.6 0 0 0 .72 0l3.16-2.4c.42-.32.97.18.69.63l-2.94 4.66a1.5 1.5 0 0 1-2.17.4l-2.34-1.75a.6.6 0 0 0-.72 0l-3.16 2.4c-.42.32-.97-.18-.69-.63z"/></svg>
+    </a>
+  </div>
+
   <div class="sticky-cta" id="stickyCta">
     <a href="tel:+15065885225" class="sticky-cta__call">Call</a>
     <a href="#contact" class="sticky-cta__quote">Get a free quote</a>
   </div>
 
-  <script src="script.js?v=20261209-2"></script>
+  <script src="script.js?v=20261210-1"></script>
 </body>
 </html>

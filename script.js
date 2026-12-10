@@ -254,6 +254,7 @@
   }
 
   /* ---------- Mobile sticky CTA: hidden over the hero and the quote form ---------- */
+  var msgr = document.getElementById("msgr");
   var sticky = document.getElementById("stickyCta");
   var hero = document.getElementById("home");
   var contact = document.getElementById("contact");
@@ -265,6 +266,7 @@
         if (entry.target === contact) contactVisible = entry.isIntersecting;
       });
       sticky.classList.toggle("show", !heroVisible && !contactVisible);
+      if (msgr) msgr.classList.toggle("lifted", !heroVisible && !contactVisible);
     }, { threshold: 0.05 });
     sObs.observe(hero);
     sObs.observe(contact);
@@ -339,4 +341,21 @@
     window.addEventListener("resize", sizeReviewsMarquee);
   }
 
+
+  /* ---------- Messenger pop-up: shows once after a few seconds; closing it keeps it closed ---------- */
+  (function () {
+    var bubble = document.getElementById("msgrBubble");
+    var close = document.getElementById("msgrClose");
+    if (!bubble || !close) return;
+    var KEY = "wesuck-msgr-closed";
+    var closed = false;
+    try { closed = localStorage.getItem(KEY) === "1"; } catch (e) {}
+    function hide() {
+      bubble.hidden = true;
+      try { localStorage.setItem(KEY, "1"); } catch (e) {}
+    }
+    close.addEventListener("click", hide);
+    bubble.querySelector(".msgr__start").addEventListener("click", hide);
+    if (!closed) setTimeout(function () { bubble.hidden = false; }, 6000);
+  })();
 })();

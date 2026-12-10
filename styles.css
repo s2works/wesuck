@@ -1203,3 +1203,61 @@ body.menu-open::before {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- Facebook Messenger button + pop-up ---------- */
+.msgr {
+  position: fixed;
+  right: 1.25rem; bottom: 1.25rem;
+  z-index: 850;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 0.75rem;
+  transition: transform 0.45s var(--ease);
+}
+.msgr__btn {
+  width: 60px; height: 60px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0866ff, #a033ff 70%, #ff5c87);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s var(--ease);
+}
+.msgr__btn:hover { transform: scale(1.07); }
+.msgr__btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.msgr__btn svg { width: 32px; height: 32px; }
+.msgr__bubble {
+  position: relative;
+  width: min(280px, calc(100vw - 2.5rem));
+  padding: 1rem 1.1rem 1.1rem;
+  background: #fff; color: #1b2a4a;
+  border-radius: 18px 18px 4px 18px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
+  animation: msgrIn 0.45s var(--ease);
+}
+.msgr__bubble p { margin: 0 1.4rem 0.75rem 0; font-size: 0.92rem; line-height: 1.45; color: #1b2a4a; }
+.msgr__bubble strong { display: block; margin-bottom: 0.15rem; }
+.msgr__start {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 100px;
+  background: #0866ff; color: #fff;
+  font-weight: 700; font-size: 0.88rem;
+}
+.msgr__start:hover { background: #0558d6; }
+.msgr__close {
+  position: absolute; top: 0.45rem; right: 0.5rem;
+  width: 28px; height: 28px;
+  border: 0; border-radius: 50%;
+  background: transparent; color: #6b7280;
+  font-size: 1.3rem; line-height: 1; cursor: pointer;
+}
+.msgr__close:hover { background: #eef0f5; color: #1b2a4a; }
+@keyframes msgrIn { from { opacity: 0; transform: translateY(10px) scale(0.96); } to { opacity: 1; transform: none; } }
+@media (max-width: 980px) {
+  .msgr { right: 0.9rem; bottom: 0.9rem; }
+  .msgr.lifted { transform: translateY(-4.6rem); }
+  .msgr__btn { width: 54px; height: 54px; }
+  .msgr__btn svg { width: 29px; height: 29px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .msgr, .msgr__btn { transition: none; }
+  .msgr__bubble { animation: none; }
+}
