@@ -60,6 +60,17 @@ python3 -m http.server 8000
   Only add a bigger number if it's real and the sources are named (e.g. Google + Facebook).
 - Still placeholder: hours, social links, owner photo, FAQ drying time + payment answers,
   car-interior photo (currently stock), Google profile link (share.google link — confirm it opens the profile).
-- Form endpoint for both quote forms (`YOUR_FORM_ENDPOINT`).
+
+## Before publishing the site
+
+- **Switch on the quote form + photo uploads.** Both forms post to `api/quote.js`, which emails
+  wesuckupholstery@gmail.com with the photos attached, through Resend. Until it's set up, the forms
+  show "Sorry, that didn't go through. Please call or text…".
+  1. Create a free account at resend.com **with wesuckupholstery@gmail.com** (the test sender only
+     delivers to the account's own email).
+  2. Resend → API Keys → Create API key.
+  3. Vercel → project wesuck → Settings → Environment Variables → add `RESEND_API_KEY` (Production).
+  4. Redeploy, then send a test request with a photo.
+  Optional later: verify the client's domain in Resend and set `QUOTE_FROM_EMAIL` (e.g. quotes@domain).
 - Vercel: link the GitHub repo (Settings → Git, production branch `main`) and turn off
   Deployment Protection before sharing with the client. GitHub: set default branch to `main`.
