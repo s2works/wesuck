@@ -253,6 +253,23 @@
     });
   }
 
+  // Hero starter form: copy what they typed into the full form, then take them there.
+  var starter = document.querySelector(".js-quote-start");
+  if (starter && mainForm) {
+    starter.addEventListener("submit", function (e) {
+      e.preventDefault();
+      ["name", "phone", "interest"].forEach(function (key) {
+        var from = starter.elements[key], to = mainForm.elements[key];
+        if (from && to && from.value.trim()) to.value = from.value;
+      });
+      updateSeats(mainForm);
+      var next = ["name", "phone"].map(function (k) { return mainForm.elements[k]; })
+        .filter(function (el) { return el && !el.value.trim(); })[0] || mainForm.elements.email;
+      document.getElementById("contact").scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(function () { if (next) next.focus({ preventScroll: true }); }, 700);
+    });
+  }
+
   /* ---------- Mobile sticky CTA: hidden over the hero and the quote form ---------- */
   var msgr = document.getElementById("msgr");
   var sticky = document.getElementById("stickyCta");

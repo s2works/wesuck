@@ -120,19 +120,18 @@
       </div>
 
       <!-- Quick 3-field quote form — lowest-friction way to capture a lead -->
-      <form class="quick-quote reveal js-quote-form" action="/api/quote" method="POST">
+      <!-- Starter form: carries name / phone / item down to the full quote form (#contactForm). Sends nothing itself. -->
+      <form class="quick-quote reveal js-quote-start" action="#contact">
         <input type="hidden" name="_subject" value="New quick quote request from the website" />
-        <input type="hidden" name="source" value="Hero quick quote" />
-        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp" />
         <p class="quick-quote__title">Free quote in 60 seconds</p>
-        <p class="quick-quote__sub">No obligation. We'll text or call you back.</p>
+        <p class="quick-quote__sub">Start here, then add a few details and photos below. No obligation.</p>
         <div class="field">
           <label for="qq-name">Name</label>
-          <input type="text" id="qq-name" name="name" required autocomplete="name" placeholder="Jane Doe" />
+          <input type="text" id="qq-name" name="name" autocomplete="name" placeholder="Jane Doe" />
         </div>
         <div class="field">
           <label for="qq-phone">Phone</label>
-          <input type="tel" id="qq-phone" name="phone" required autocomplete="tel" placeholder="(000) 000-0000" />
+          <input type="tel" id="qq-phone" name="phone" autocomplete="tel" placeholder="(000) 000-0000" />
         </div>
         <div class="field">
           <label for="qq-item">What needs cleaning?</label>
@@ -147,8 +146,7 @@
               <option value="Other">Something else</option>
             </select>
         </div>
-        <button type="submit" class="btn btn--accent btn--block">Get my free quote</button>
-        <p class="form-status" role="status" aria-live="polite"></p>
+        <button type="submit" class="btn btn--accent btn--block">Continue to my free quote &rarr;</button>
       </form>
     </div>
   </section>
@@ -698,6 +696,6 @@
     <a href="#contact" class="sticky-cta__quote">Get a free quote</a>
   </div>
 
-  <script src="script.js?v=20261210-1"></script>
+  <script src="script.js?v=20261215-1"></script>
 </body>
 </html>
