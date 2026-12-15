@@ -567,10 +567,11 @@ body.menu-open::before {
 /* Before / after slider */
 .ba {
   position: relative;
-  aspect-ratio: 16 / 8;
+  aspect-ratio: 5 / 4;
+  max-width: 760px;
   border-radius: var(--radius);
   overflow: hidden;
-  margin-bottom: clamp(2rem, 4vw, 3rem);
+  margin: 0 auto clamp(2rem, 4vw, 3rem);
   background: var(--surface-2);
   box-shadow: var(--shadow);
   user-select: none;
@@ -1192,7 +1193,6 @@ body.menu-open::before {
   .about__badge img { width: 74px; }
   .field-row { grid-template-columns: 1fr; }
   .review { flex-basis: 80vw; }
-  .ba { aspect-ratio: 4 / 3; }
   .footer__inner { grid-template-columns: 1fr; }
   .contact__details a { font-size: 1.3rem; word-break: break-word; }
 }
