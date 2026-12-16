@@ -3,7 +3,7 @@
    Dark theme · client charcoal/gold palette (navy + lime option themes) · Archivo + DM Sans
    ============================================================ */
 
-/* Client palette (default): charcoal #2b2b2b (client's #333333, a touch darker for contrast) · gold #a4873e · lavender white #e5e6f9 · navy #1b2a4a */
+/* Client palette (default): charcoal #2b2b2b (client's #333333, a touch darker for contrast) · gold #b8944a (client's #a4873e, warmed up — "brushed brass") · lavender white #e5e6f9 · navy #1b2a4a */
 :root {
   /* Surfaces (darkest → lightest) */
   --bg-deep:   #0a0a0a;
@@ -15,10 +15,10 @@
   --surface-rgb: 53, 53, 54;
 
   /* Accent — gold; --accent-text is a lighter tint so small gold text stays readable on dark backgrounds */
-  --accent:      #a4873e;
-  --accent-rgb:  164, 135, 62;
-  --accent-text: #c9ad66;
-  --accent-soft: rgba(164, 135, 62, 0.16);
+  --accent:      #b8944a;
+  --accent-rgb:  184, 148, 74;
+  --accent-text: #d2b475;
+  --accent-soft: rgba(184, 148, 74, 0.16);
   --on-accent:   #111a2e;
   --tag-bg:      #1b2a4a;
   --tag-text:    #e5e6f9;
